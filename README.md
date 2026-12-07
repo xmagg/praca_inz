@@ -96,12 +96,14 @@ Wynik zwracany przez aplikację ma charakter wyłącznie informacyjny i edukacyj
 
 
 ## Projekt obiektowy i wzorce projektowe
-Logikę webową podzielono na obiekty danych, kontroler, walidator, serwis
-i adapter modelu. W kodzie zastosowano Application Factory, Simple Factory,
-Adapter i Strategię. Fabryka modeli jest wspólna dla treningu i porównywania
-klasyfikatorów. Formularz i strona wyniku zachowują poprzedni wygląd.
 
+Kontroler obsługuje formularz, walidator sprawdza dane, a serwis predykcji
+wywołuje model przez adapter. Dane wejściowe i wynik klasyfikacji są
+przekazywane w obiektach `PatientData` i `PredictionResult`.
 
-Przed złożeniem rozdziału trzeba wpisać rzeczywisty adres repozytorium i
-uzupełnić oznaczone zrzuty GUI. Narzędzie raportujące nie zastępuje pliku
-modelu wykorzystywanego przez aplikację.
+| Wzorzec | Zastosowanie |
+| --- | --- |
+| Fabryka aplikacji (*Application Factory*) | `create_app()` tworzy i konfiguruje instancję aplikacji Flask. |
+| Prosta fabryka (*Simple Factory*) | `ModelFactory` tworzy klasyfikatory i potoki. Z tej samej fabryki korzystają skrypty do uczenia modelu końcowego i porównywania klasyfikatorów. |
+| Adapter | `HeartDiseaseModel` wczytuje zapisany potok i udostępnia metody określone w `PredictionModel`. |
+| Strategia | `PredictionService` otrzymuje model przy tworzeniu. W testach przekazuje się mu model zastępczy bez zmiany kodu serwisu. |

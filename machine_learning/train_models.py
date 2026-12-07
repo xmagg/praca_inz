@@ -27,7 +27,7 @@ METRICS_PATH = PROJECT_ROOT / "models" / "model_metrics.json"
 
 
 def load_data():
-    """Wczytuje dane i oddziela cechy od kolumny wynikowej"""
+    """Metoda wczytuje dane z pliku CSV i zwraca cechy oraz etykiety z kolumny target"""
     data = pd.read_csv(DATA_PATH)
 
     x = data.drop(columns=["target"])
@@ -37,12 +37,12 @@ def load_data():
 
 
 def create_model():
-    """Tworzy niezmieniony finalny pipeline przez wspólną fabrykę"""
+    """Metoda tworzy potok z regresją logistyczną o parametrze C=1.0"""
     return ModelFactory.create_model("logistic_regression", C=1.0)
 
 
 def calculate_metrics(model, x_test, y_test):
-    """Oblicza podstawowe metryki dla zbioru testowego"""
+    """Metoda zwraca metryki testowe zaokrąglone do trzech miejsc po przecinku oraz przewidziane klasy"""
     predictions = model.predict(x_test)
     probabilities = model.predict_proba(x_test)[:, 1]
 
@@ -58,7 +58,7 @@ def calculate_metrics(model, x_test, y_test):
 
 
 def save_metrics(metrics):
-    """Zapisuje wyniki modelu do pliku JSON"""
+    """Metoda zapisuje metryki do pliku models/model_metrics.json"""
     with open(METRICS_PATH, "w", encoding="utf-8") as file:
         json.dump(metrics, file, indent=4)
 
@@ -66,8 +66,7 @@ def save_metrics(metrics):
 def main():
     x, y = load_data()
 
-    # 80% danych służy do uczenia modelu
-    # a 20% do jego końcowego sprawdzenia
+    # Podział 80/20 z zachowaniem zbliżonych proporcji klas
     x_train, x_test, y_train, y_test = train_test_split(
         x,
         y,
@@ -81,7 +80,7 @@ def main():
 
     model = create_model()
 
-    # Przygotowanie danych i uczenie finalnego modelu
+    # Dopasowanie przekształceń cech i uczenie klasyfikatora na danych treningowych
     model.fit(x_train, y_train)
 
     metrics, predictions = calculate_metrics(
@@ -101,10 +100,10 @@ def main():
     print("\nMacierz pomyłek:")
     print(confusion_matrix(y_test, predictions))
 
-    # Tworzy folder models, jeżeli jeszcze nie istnieje
+    # Tworzy folder models jeśli jeszcze nie istnieje
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    # Zapis wytrenowanego modelu
+    # Zapis całego potoku
     joblib.dump(model, MODEL_PATH)
 
     # Zapis wyników modelu

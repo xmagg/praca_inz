@@ -224,7 +224,7 @@ def main():
         "comparison": comparison, "cross_validation": cross_validation, "logistic_tuning": tuning,
         "pytest": junit_summary(output / "pytest.xml"), "functional_cases": functional,
         "server_validation_cases": invalid, "benchmark": benchmark,
-        "gui": {"live_browser_verified_this_run": False, "note": "Zrzuty bieżącego GUI należy wykonać w uruchomionej aplikacji."},
+        "gui": {"live_browser_verified_this_run": False},
     }
     assert sha256(model_path.read_bytes()).hexdigest() == original_model_hash
     (output / "raport_implementacji.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")

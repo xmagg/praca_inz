@@ -1,4 +1,4 @@
-"""Przypadek użycia: walidacja i klasyfikacja danych jednego pacjenta"""
+"""Walidacja i klasyfikacja danych pojedynczego pacjenta"""
 
 from functools import lru_cache
 from typing import Mapping
@@ -10,14 +10,14 @@ from app.validation import PatientDataValidationError, PatientDataValidator
 from machine_learning.model_utils import HeartDiseaseModel, PredictionModel
 
 
-# Nazwa zachowana dla dotychczasowych importów.
+# Nazwa zachowana dla zgodności z wcześniejszymi importami
 FEATURES = list(PATIENT_FEATURES)
 
 
 def prepare_patient_data(
     patient_data: PatientData | Mapping[str, int | float],
 ) -> pd.DataFrame:
-    """Przygotowuje ramkę z 13 kolumnami"""
+    """Metoda tworzy ramkę z jednym wierszem i kolumnami w kolejności FEATURES"""
     values = (
         patient_data.to_dict()
         if isinstance(patient_data, PatientData)
@@ -27,7 +27,7 @@ def prepare_patient_data(
 
 
 class PredictionService:
-    """Koordynuje walidator i wstrzykniętą strategię modelu"""
+    """Sprawdza dane pacjenta i przekazuje je do modelu gdy są poprawne"""
 
     def __init__(
         self,

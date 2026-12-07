@@ -36,7 +36,7 @@ def regression_client():
     "case", BASELINE["http_cases"], ids=lambda case: case["name"]
 )
 def test_http_response_matches_original(regression_client, case):
-    """Pierwotne odpowiedzi z kontrolowaną zmianą zasobów formularza"""
+    """Porównanie statusu HTTP i skrótu treści odpowiedzi z zapisanym wzorcem"""
     response = regression_client.open(
         case.get("path", "/predict"),
         method=case.get("method", "POST"),
@@ -53,7 +53,7 @@ def test_http_response_matches_original(regression_client, case):
 
 
 def test_adapter_preserves_predictions_for_entire_dataset():
-    """Klasy i prawdopodobieństwa wszystkich 303 rekordów nie zmieniają się"""
+    """Porównanie klasy i prawdopodobieństwa klasy 1 ze wzorcem dla całego zbioru"""
     data = pd.read_csv(
         ROOT / "data/processed/heart_disease_binary.csv"
     ).drop(columns=["target"])

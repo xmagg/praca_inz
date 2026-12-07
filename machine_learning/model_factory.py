@@ -1,4 +1,4 @@
-"""Simple Factory: wspólne tworzenie modeli używanych w eksperymentach"""
+"""Prosta fabryka modeli ze wspólnym etapem przygotowania cech"""
 
 from sklearn.base import ClassifierMixin
 from sklearn.compose import ColumnTransformer
@@ -17,10 +17,11 @@ CATEGORICAL_FEATURES = [
 
 
 class ModelFactory:
-    """Buduje 3 klasyfikatory z tym samym przetwarzaniem danych"""
+    """Tworzy wybrany klasyfikator i buduje potok"""
 
     @staticmethod
     def create_classifier(name: str, **parameters) -> ClassifierMixin:
+        """Metoda tworzy klasyfikator według nazwy"""
         defaults = {"random_state": 42}
         if name == "logistic_regression":
             classifier_type = LogisticRegression
@@ -37,6 +38,7 @@ class ModelFactory:
 
     @staticmethod
     def create_preprocessor() -> ColumnTransformer:
+        """Metoda przygotowuje osobne przekształcenia dla cech liczbowych i kategorycznych"""
         numeric_pipeline = Pipeline(
             steps=[
                 ("fill_missing_values", SimpleImputer(strategy="median")),
@@ -61,6 +63,7 @@ class ModelFactory:
 
     @classmethod
     def create_pipeline(cls, classifier: ClassifierMixin) -> Pipeline:
+        """Metoda łączy etap przygotowania cech z przekazanym klasyfikatorem"""
         return Pipeline(
             steps=[
                 ("data_preprocessor", cls.create_preprocessor()),
@@ -70,4 +73,5 @@ class ModelFactory:
 
     @classmethod
     def create_model(cls, name: str, **parameters) -> Pipeline:
+        """Metoda tworzy klasyfikator według nazwy i zwraca potok z tym klasyfikatorem"""
         return cls.create_pipeline(cls.create_classifier(name, **parameters))

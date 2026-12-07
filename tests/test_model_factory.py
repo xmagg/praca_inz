@@ -1,4 +1,4 @@
-"""Wszystkie fabrycznie tworzone modele potrafią obsłużyć te same dane"""
+"""Testy fabryki modeli i konfiguracji modelu końcowego"""
 
 from pathlib import Path
 
@@ -21,7 +21,7 @@ def test_factory_models_fit_and_predict(name):
     data = pd.read_csv(path)
     x = data.drop(columns=["target"])
     y = data["target"]
-    # Próba zawiera obie klasy; nie zapisuje ani nie podmienia modelu aplikacji
+    # Pierwsze 60 rekordów zawiera przykłady obu klas, co pozwala dopasować regresję logistyczną
     model = ModelFactory.create_model(name)
     model.fit(x.iloc[:60], y.iloc[:60])
     predictions = model.predict(x.iloc[60:65])

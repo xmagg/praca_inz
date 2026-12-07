@@ -26,7 +26,7 @@ DATA_PATH = PROJECT_ROOT / "data" / "processed" / "heart_disease_binary.csv"
 
 
 def load_data():
-    """Wczytuje dane i oddziela cechy od kolumny wynikowej"""
+    """Metoda wczytuje dane z pliku CSV i zwraca cechy oraz etykiety z kolumny target"""
     data = pd.read_csv(DATA_PATH)
 
     x = data.drop(columns=["target"])
@@ -36,10 +36,11 @@ def load_data():
 
 
 def create_preprocessor():
-    """Zachowuje dotychczasowy interfejs i wspólne przetwarzanie cech"""
+    """Metoda zwraca etap przetwarzania cech z ModelFactory"""
     return ModelFactory.create_preprocessor()
 
 
+#Metoda uczy model na danych treningowych i zwraca metryki z części testowej
 def evaluate_model(
     model_name,
     classifier,
@@ -69,7 +70,7 @@ def evaluate_model(
 
 
 def cross_validate_model(model_name, classifier, x_train, y_train):
-    """Przeprowadza 5-krotną walidację krzyżową modelu"""
+    """Metoda zwraca średnie metryki z pięciokrotnej walidacji krzyżowej na danych treningowych"""
     model = ModelFactory.create_pipeline(classifier)
 
     cross_validation = StratifiedKFold(
@@ -97,7 +98,7 @@ def cross_validate_model(model_name, classifier, x_train, y_train):
 
 
 def tune_logistic_regression(x_train, y_train):
-    """Porównuje kilka wartości parametru C dla regresji logistycznej"""
+    """Metoda porównuje wartości C w walidacji krzyżowej i wyświetla tabelę wyników"""
     c_values = [0.1, 1, 10]
     results = []
 

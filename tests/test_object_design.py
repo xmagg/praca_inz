@@ -1,4 +1,4 @@
-"""Kontrakty obiektów, wymiana strategii i izolacja instancji aplikacji"""
+"""Testy obiektów danych, serwisu predykcji i niezależności instancji aplikacji"""
 
 from dataclasses import FrozenInstanceError, replace
 import json
@@ -20,7 +20,7 @@ FORM = {
 
 
 class FixedPredictionModel(PredictionModel):
-    """Strategia testowa: nie wymaga pliku joblib ani uczenia"""
+    """Model zastępczy zwracający ustaloną klasę i prawdopodobieństwo"""
 
     def __init__(self, prediction=1, probability=0.82):
         self.prediction = prediction

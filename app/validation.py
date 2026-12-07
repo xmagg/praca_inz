@@ -1,4 +1,4 @@
-"""Walidacja domenowa niezależna od Flask i od wybranego modelu ML"""
+	"""Walidacja danych pacjenta niezależna od obsługi formularza i modelu"""
 
 from typing import Mapping
 
@@ -6,7 +6,7 @@ from app.domain import PatientData
 
 
 class PatientDataValidationError(ValueError):
-    """Przekazuje wszystkie błędy walidacji do kontrolera formularza"""
+    """Wyjątek zawierający listę komunikatów o błędach walidacji"""
 
     def __init__(self, errors: list[str]) -> None:
         self.errors = list(errors)
@@ -14,7 +14,7 @@ class PatientDataValidationError(ValueError):
 
 
 class PatientDataValidator:
-    """Sprawdza niezmienione zakresy i kody kategorii formularza"""
+    """Sprawdza czy wartości mieszczą się w dopuszczalnych zakresach"""
 
     def validate(
         self, data: PatientData | Mapping[str, int | float]

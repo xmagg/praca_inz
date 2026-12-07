@@ -2,7 +2,7 @@ from app import create_app
 
 
 def test_home_page():
-    """Sprawdza czy strona główna działa"""
+    """Sprawdzenie czy odpowiedź na GET/ ma status 200 i zawiera tekst „Ocena ryzyka”"""
     app = create_app()
     client = app.test_client()
     response = client.get("/")
@@ -12,7 +12,7 @@ def test_home_page():
 
 
 def test_prediction_page():
-    """Sprawdza wysłanie poprawnego formularza"""
+    """Sprawdzenie czy aplikacja zwraca stronę wyniku po przesłaniu poprawnych danych"""
     app = create_app()
     client = app.test_client()
 
@@ -42,7 +42,7 @@ def test_prediction_page():
 
 
 def test_invalid_age():
-    """Sprawdza odrzucenie nieprawidłowego wieku"""
+    """Sprawdzenie czy odpowiedź zawiera komunikat o wieku spoza dopuszczalnego zakresu"""
     app = create_app()
     client = app.test_client()
 

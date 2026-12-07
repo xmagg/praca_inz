@@ -1,4 +1,4 @@
-"""Kontroler formularza oraz niezmienione adresy i nazwy widoków Flask"""
+"""Obsługa formularza danych pacjenta"""
 
 from typing import Mapping
 
@@ -13,7 +13,7 @@ main_blueprint = Blueprint("main", __name__)
 
 
 class PredictionController:
-    """Tłumaczy formularz HTTP na dane domenowe i wynik na widok HTML"""
+    """Odczytuje dane formularza, wywołuje serwis i przygotowuje odpowiedź HTML"""
 
     def __init__(self, prediction_service: PredictionService) -> None:
         self._prediction_service = prediction_service
@@ -22,6 +22,7 @@ class PredictionController:
         return render_template("index.html")
 
     def predict(self, form_data: Mapping[str, str]) -> str:
+        """Metoda zwraca stronę wyniku albo formularz z informacją o błędzie"""
         try:
             patient_data = PatientData.from_form(form_data)
         except (ValueError, KeyError):

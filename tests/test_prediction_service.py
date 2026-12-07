@@ -2,7 +2,7 @@ from app.prediction_service import predict_heart_disease
 
 
 def test_prediction():
-    """Sprawdza, czy model zwraca klasę i prawdopodobieństwo."""
+    """Sprawdza, czy model zwraca klasę i prawdopodobieństwo"""
 
     patient_data = {
         "age": 63,

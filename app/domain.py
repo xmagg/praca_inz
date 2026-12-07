@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass
 import json
 from typing import Mapping
 
-
+#Kolejność kolumn w ramce danych przekazywanej do modelu """
 PATIENT_FEATURES = (
     "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
     "thalach", "exang", "oldpeak", "slope", "ca", "thal",
@@ -13,7 +13,7 @@ PATIENT_FEATURES = (
 
 @dataclass(frozen=True, slots=True)
 class PatientData:
-    """13 cech dla jednego przypadku"""
+    """13 cech wejściowych"""
 
     age: int
     sex: int
@@ -31,7 +31,7 @@ class PatientData:
 
     @classmethod
     def from_form(cls, form: Mapping[str, str]) -> "PatientData":
-        """Konwertuje formularz z request.form do obiektu PatientData"""
+        """Metoda tworzy obiekt PatientData z pól formularza i konwertuje wartości na liczby"""
         return cls(
             age=int(form["age"]),
             sex=int(form["sex"]),
@@ -52,7 +52,7 @@ class PatientData:
         return asdict(self)
 
     def to_json(self) -> str:
-        """Reprezentacja do dokumentacji"""
+        """Metoda zwraca dane pacjenta jako tekst w formacie JSON"""
         return json.dumps(self.to_dict(), ensure_ascii=False, indent=2)
 
 
@@ -64,7 +64,7 @@ class PredictionResult:
     probability: float
 
     def probability_percent(self) -> float:
-        """Zachowuje dotychczasowe zaokrąglenie do jednego miejsca"""
+        """Metoda przelicza prawdopodobieństwo klasy 1 na procenty i zaokrągla do jednego miejsca po przecinku"""
         return round(self.probability * 100, 1)
 
     def get_label(self) -> str:
