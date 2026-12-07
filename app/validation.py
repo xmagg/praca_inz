@@ -1,4 +1,4 @@
-	"""Walidacja danych pacjenta niezależna od obsługi formularza i modelu"""
+"""Walidacja danych pacjenta niezależna od obsługi formularza i modelu"""
 
 from typing import Mapping
 
